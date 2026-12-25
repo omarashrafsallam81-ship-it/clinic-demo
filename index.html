@@ -181,6 +181,16 @@ p{color:var(--muted)}
 .mnav ul li a:hover{background:var(--brand-lt)}
 @media(min-width:900px){.mnav{display:none}}
 
+@media(max-width:420px){
+  .brand .txt span{display:none}
+  .brand .txt b{font-size:13.5px}
+  .brand .mark{width:30px;height:30px;font-size:14px}
+  .nav .btn{padding:8px 10px;font-size:12px}
+  .lang{padding:6px 7px;font-size:11px}
+  .mnav summary{padding:6px 8px;font-size:11px}
+  .nav .container{gap:6px;min-height:56px}
+}
+
 /* hero */
 .hero{background:#fff}
 .hero .container{display:grid;gap:26px;padding-block:34px 0}
@@ -445,10 +455,6 @@ footer.site .credit a{color:var(--gold)}
       <div class="cta">
         <a class="btn" href="#book" data-en="Book an appointment">احجز موعد</a>
         <a class="btn ghost" href="tel:+966110000000" data-en="Call 011 000 0000">اتصل 011 000 0000</a>
-      </div>
-      <div class="trust">
-        <span data-en="Ministry of Health licence 1010456789">ترخيص وزارة الصحة ١٠١٠٤٥٦٧٨٩</span>
-        <span data-en="Saudi Commission member">عضو الهيئة السعودية للتخصصات الصحية</span>
       </div>
     </div>
     <figure>
