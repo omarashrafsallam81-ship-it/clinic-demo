@@ -174,11 +174,13 @@ h3{font-size:17px}
 .err.show{display:block}
 @media(min-width:900px){
   .hero{padding-block:56px 0}
-  .hero .container{grid-template-columns:1fr 420px;gap:56px;align-items:center;padding-block-end:8px}
+  .hero .container{grid-template-columns:minmax(0,1fr) 400px;gap:44px;align-items:start;padding-block-end:8px;max-width:1010px}
+  .hero .copy{padding-block-start:34px}
   .bookcard{padding:22px}
   .bookcard .row.two{grid-template-columns:1fr 1fr}
 }
 .photo-band{margin:0}
+@media(min-width:900px){.photo-band{max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}.photo-band img{border-radius:10px}}
 .photo-band img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 62%}
 .photo-band figcaption{font-size:11.5px;color:var(--muted);padding:10px var(--pad) 0}
 @media(min-width:900px){.photo-band figcaption{padding-inline:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))}}
@@ -274,7 +276,7 @@ footer.site .credit a{color:var(--teal)}
 
 <section class="hero" id="top">
   <div class="container">
-    <div>
+    <div class="copy">
       <span class="eyebrow" data-en="Dental clinic in Al Malqa">عيادة أسنان في حي الملقا</span>
       <h1 data-en="Book a dental appointment in two steps.">احجز موعد أسنان في خطوتين.</h1>
       <p class="lead" data-en="Pick the treatment, leave your name and number, and we confirm the time on WhatsApp. Six chairs, three dentists, evenings until ten.">اختر العلاج، واترك اسمك ورقمك، ونؤكّد الموعد على واتساب. ستة كراسي، ثلاثة أطباء، ومواعيد حتى العاشرة مساءً.</p>
