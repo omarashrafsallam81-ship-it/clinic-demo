@@ -244,6 +244,37 @@ footer.site a:hover{color:var(--teal)}
 footer.site .bottom{margin-block-start:22px;padding-block-start:16px;border-block-start:1px solid var(--line);display:grid;gap:6px;font-size:11.5px}
 footer.site .credit a{color:var(--teal)}
 @media(min-width:860px){footer.site .cols{grid-template-columns:repeat(4,1fr);gap:28px}footer.site .bottom{grid-template-columns:1fr auto}}
+
+.four{background:#fff;border-block:1px solid var(--line)}
+.four .container{display:grid;grid-template-columns:1fr 1fr;gap:0;padding-block:0}
+.four .it{padding:16px 14px;border-block-start:1px solid var(--line)}
+.four .it:nth-child(1),.four .it:nth-child(2){border-block-start:0}
+.four .it b{display:block;font-family:var(--head);font-size:14px;color:var(--ink);font-weight:400}
+.four .it span{font-size:12.5px;color:var(--muted)}
+.treat-list{display:grid;grid-template-columns:1fr;gap:16px;margin-block-start:22px}
+.treat{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.treat:last-child{border-block-end:1px solid var(--line)}
+.treat img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:var(--wash)}
+.treat .body{padding:14px 14px 16px;display:flex;flex-direction:column;flex:1;gap:3px}
+.treat h3{font-size:16px;font-weight:400;margin:0}
+.treat .meta{grid-column:auto;grid-row:auto;font-size:12.5px;color:var(--muted);line-height:1.7}
+.treat .price{grid-column:auto;grid-row:auto;font-family:var(--head);font-size:16px;color:var(--teal);margin-block-start:auto;padding-block-start:8px;white-space:nowrap}
+.treat button{grid-column:auto;grid-row:auto;justify-self:auto;align-self:flex-start;margin-block-start:6px;font-family:var(--head);font-size:12.5px;color:var(--teal);border-block-end:1px solid var(--teal);padding-block-end:2px}
+.offer{background:var(--teal);color:#fff;padding-block:26px}
+.offer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 26px;padding:24px;border-radius:14px;background:linear-gradient(100deg,#3E6B5E 0%,#4C7C6C 60%,#5A8C7A 100%)}
+.offer .tag{display:inline-block;font-family:var(--head);font-size:11.5px;color:#DFF0E8;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 10px;margin-block-end:9px}
+.offer h2{color:#fff;font-size:20px;margin-block-end:6px}
+.offer p{color:rgba(255,255,255,.88);font-size:13.5px;line-height:1.8;max-width:62ch}
+.offer .btn{background:#fff;color:var(--teal);border:0;white-space:nowrap;font-weight:500}
+.offer .btn:hover{background:#EAF4EF}
+@media(min-width:760px){
+  .four .container{grid-template-columns:repeat(4,1fr)}
+  .four .it{padding:20px 18px;border-block-start:0;border-inline-end:1px solid var(--line)}
+  .four .it:last-child{border-inline-end:0}
+  .treat-list{grid-template-columns:repeat(3,1fr);gap:18px}
+  .offer h2{font-size:23px}
+}
+
 </style>
 </head>
 <body>
@@ -330,20 +361,106 @@ footer.site .credit a{color:var(--teal)}
   <figcaption data-en="Treatment room 3 · Al Malqa">غرفة العلاج الثالثة · الملقا</figcaption>
 </figure>
 
+<div class="four">
+  <div class="container">
+    <div class="it"><b data-en="Six chairs">ستة كراسي</b><span data-en="Two rooms for orthodontics">غرفتان للتقويم</span></div>
+    <div class="it"><b data-en="Three dentists">ثلاثة أطباء</b><span data-en="Implant, orthodontics, cosmetic">زراعة وتقويم وتجميل</span></div>
+    <div class="it"><b data-en="Open until 10pm">حتى العاشرة مساءً</b><span data-en="Sunday to Thursday">من الأحد إلى الخميس</span></div>
+    <div class="it"><b data-en="Direct insurance">تأمين مباشر</b><span data-en="Bupa, Tawuniya, Malath">بوبا والتعاونية وملاذ</span></div>
+  </div>
+</div>
+
 <section class="sec" id="treatments">
   <div class="container">
     <span class="eyebrow" data-en="Treatments and prices">العلاجات والأسعار</span>
     <h2 data-en="What it starts at, before you come in.">بكم يبدأ العلاج، قبل أن تزورنا.</h2>
     <p class="lead" data-en="Starting prices in Saudi riyals, first consultation included. The final quote is given after the examination, and it is the price on the invoice.">أسعار البداية بالريال السعودي، وتشمل الاستشارة الأولى. العرض النهائي يُقدَّم بعد الفحص، وهو نفسه في الفاتورة.</p>
     <div class="treat-list">
-      <article class="treat"><h3 data-en="Clear aligners">التقويم الشفاف</h3><div class="meta" data-en="9–14 months · scans and trays made in the clinic">٩–١٤ شهراً · المسح والصفائح داخل العيادة</div><div class="price" data-en="from 11,900">من ١١٬٩٠٠</div><button type="button" data-treat="aligners" data-en="Book">احجز</button></article>
-      <article class="treat"><h3 data-en="Dental implant">زراعة الأسنان</h3><div class="meta" data-en="60 minutes · Swiss and Korean systems">٦٠ دقيقة · أنظمة سويسرية وكورية</div><div class="price" data-en="from 4,800">من ٤٬٨٠٠</div><button type="button" data-treat="implant" data-en="Book">احجز</button></article>
-      <article class="treat"><h3 data-en="Laser whitening">تبييض بالليزر</h3><div class="meta" data-en="40 minutes · one session">٤٠ دقيقة · جلسة واحدة</div><div class="price" data-en="from 1,450">من ١٬٤٥٠</div><button type="button" data-treat="whitening" data-en="Book">احجز</button></article>
-      <article class="treat"><h3 data-en="Zirconia crown">تاج زيركون</h3><div class="meta" data-en="5 working days · milled next door">٥ أيام عمل · يُصنع في المعمل المجاور</div><div class="price" data-en="from 2,350">من ٢٬٣٥٠</div><button type="button" data-treat="crown" data-en="Book">احجز</button></article>
-      <article class="treat"><h3 data-en="Root canal">علاج العصب</h3><div class="meta" data-en="Usually one visit · rotary endodontics">غالباً زيارة واحدة · علاج عصب آلي</div><div class="price" data-en="from 950">من ٩٥٠</div><button type="button" data-treat="root" data-en="Book">احجز</button></article>
-      <article class="treat"><h3 data-en="Cosmetic filling">حشوة تجميلية</h3><div class="meta" data-en="30 minutes · matched to the tooth">٣٠ دقيقة · بلون السن</div><div class="price" data-en="from 640">من ٦٤٠</div><button type="button" data-treat="filling" data-en="Book">احجز</button></article>
-      <article class="treat"><h3 data-en="Cleaning and polish">تنظيف وتلميع</h3><div class="meta" data-en="45 minutes · scaling and fluoride">٤٥ دقيقة · إزالة جير وفلورايد</div><div class="price" data-en="from 340">من ٣٤٠</div><button type="button" data-treat="clean" data-en="Book">احجز</button></article>
-      <article class="treat"><h3 data-en="Children's dentistry">أسنان الأطفال</h3><div class="meta" data-en="Ages 4–12 · check-ups and sealants">من ٤ إلى ١٢ سنة · فحص وحماية</div><div class="price" data-en="from 450">من ٤٥٠</div><button type="button" data-treat="kids" data-en="Book">احجز</button></article>
+      <article class="treat">
+        <img src="img-t-align.webp" alt="صفائح تقويم شفافة وعلبة حفظ" width="1000" height="625" loading="lazy">
+        <div class="body">
+          <h3 data-en="Clear aligners">التقويم الشفاف</h3>
+          <div class="meta" data-en="9–14 months · scans and trays made in the clinic">٩–١٤ شهراً · المسح والصفائح داخل العيادة</div>
+          <div class="price" data-en="from 11,900">من ١١٬٩٠٠</div>
+          <button type="button" data-treat="aligners" data-en="Book">احجز</button>
+        </div>
+      </article>
+      <article class="treat">
+        <img src="img-t-implant.webp" alt="نموذج زراعة أسنان على طاولة" width="1000" height="625" loading="lazy">
+        <div class="body">
+          <h3 data-en="Dental implant">زراعة الأسنان</h3>
+          <div class="meta" data-en="60 minutes · Swiss and Korean systems">٦٠ دقيقة · أنظمة سويسرية وكورية</div>
+          <div class="price" data-en="from 4,800">من ٤٬٨٠٠</div>
+          <button type="button" data-treat="implant" data-en="Book">احجز</button>
+        </div>
+      </article>
+      <article class="treat">
+        <img src="img-t-white.webp" alt="أسنان بعد التبييض" width="1000" height="625" loading="lazy">
+        <div class="body">
+          <h3 data-en="Laser whitening">تبييض بالليزر</h3>
+          <div class="meta" data-en="40 minutes · one session">٤٠ دقيقة · جلسة واحدة</div>
+          <div class="price" data-en="from 1,450">من ١٬٤٥٠</div>
+          <button type="button" data-treat="whitening" data-en="Book">احجز</button>
+        </div>
+      </article>
+      <article class="treat">
+        <img src="img-t-crown.webp" alt="تاج وزرعة في يد طبيب" width="1000" height="625" loading="lazy">
+        <div class="body">
+          <h3 data-en="Zirconia crown">تاج زيركون</h3>
+          <div class="meta" data-en="5 working days · milled next door">٥ أيام عمل · يُصنع في المعمل المجاور</div>
+          <div class="price" data-en="from 2,350">من ٢٬٣٥٠</div>
+          <button type="button" data-treat="crown" data-en="Book">احجز</button>
+        </div>
+      </article>
+      <article class="treat">
+        <img src="img-t-root.webp" alt="طبيبان أثناء علاج العصب" width="1000" height="625" loading="lazy">
+        <div class="body">
+          <h3 data-en="Root canal">علاج العصب</h3>
+          <div class="meta" data-en="Usually one visit · rotary endodontics">غالباً زيارة واحدة · علاج عصب آلي</div>
+          <div class="price" data-en="from 950">من ٩٥٠</div>
+          <button type="button" data-treat="root" data-en="Book">احجز</button>
+        </div>
+      </article>
+      <article class="treat">
+        <img src="img-t-fill.webp" alt="فحص بالمرآة داخل الفم" width="1000" height="625" loading="lazy">
+        <div class="body">
+          <h3 data-en="Cosmetic filling">حشوة تجميلية</h3>
+          <div class="meta" data-en="30 minutes · matched to the tooth">٣٠ دقيقة · بلون السن</div>
+          <div class="price" data-en="from 640">من ٦٤٠</div>
+          <button type="button" data-treat="filling" data-en="Book">احجز</button>
+        </div>
+      </article>
+      <article class="treat">
+        <img src="img-t-clean.webp" alt="أدوات فحص أسنان" width="1000" height="625" loading="lazy">
+        <div class="body">
+          <h3 data-en="Cleaning and polish">تنظيف وتلميع</h3>
+          <div class="meta" data-en="45 minutes · scaling and fluoride">٤٥ دقيقة · إزالة جير وفلورايد</div>
+          <div class="price" data-en="from 340">من ٣٤٠</div>
+          <button type="button" data-treat="clean" data-en="Book">احجز</button>
+        </div>
+      </article>
+      <article class="treat">
+        <img src="img-t-kids.webp" alt="طبيب أسنان مع طفل في العيادة" width="1000" height="625" loading="lazy">
+        <div class="body">
+          <h3 data-en="Children's dentistry">أسنان الأطفال</h3>
+          <div class="meta" data-en="Ages 4–12 · check-ups and sealants">من ٤ إلى ١٢ سنة · فحص وحماية</div>
+          <div class="price" data-en="from 450">من ٤٥٠</div>
+          <button type="button" data-treat="kids" data-en="Book">احجز</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec offer" id="offer">
+  <div class="container">
+    <div class="wrap">
+      <div>
+        <span class="tag" data-en="New patients">للمرضى الجدد</span>
+        <h2 data-en="First visit: examination and panoramic x-ray, no charge.">الزيارة الأولى: فحص وأشعة بانورامية بدون مقابل.</h2>
+        <p data-en="With any treatment plan that starts on the same visit. The x-ray is taken in the clinic and read before you leave.">مع أي خطة علاج تبدأ في نفس الزيارة. الأشعة تُلتقط في العيادة وتُقرأ قبل أن تخرج.</p>
+      </div>
+      <a class="btn" href="#book" data-en="Book the first visit">احجز الزيارة الأولى</a>
     </div>
   </div>
 </section>
